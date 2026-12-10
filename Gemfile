@@ -82,7 +82,7 @@ gem "sitemap_generator", "~> 6.3"
 gem "httpx", "~> 1.6"
 gem "carrierwave", "~> 3.0"
 # image_processing 2 no longer installs a processing backend.
-gem "mini_magick", "~> 5.0"
+gem "mini_magick", "~> 5.4"
 gem "watu_table_builder", require: "table_builder"
 gem "marksmith", github: "jschwindt/marksmith", branch: "main"
 
