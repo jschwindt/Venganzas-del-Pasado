@@ -22,14 +22,16 @@ completamente actualizado.
 
 ## Comandos
 
+- Herramientas (Ruby, Node, Bun) con mise: `mise install`. Las versiones y
+  tareas estan en `mise.toml`; `mise tasks` lista las tareas.
 - Setup del entorno: `bin/setup`.
-- Servidor de desarrollo: `just dev` o `bin/dev`.
+- Servidor de desarrollo: `mise run dev` o `bin/dev`.
 - Tests principales: `bin/rails test`.
 - Tests de sistema: `bin/rails test:system`.
-- Suite de tests del proyecto: `just test`.
+- Suite de tests del proyecto: `mise run test`.
 - CI completo local: `bin/ci`.
 - Lint Ruby: `bin/rubocop`.
-- Auditoria de gems: `just audit`.
+- Auditoria de gems: `mise run audit`.
 - Analisis de seguridad: `bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error`.
 
 `bin/ci` ejecuta setup, RuboCop, auditorias, Brakeman, tests Rails, tests de

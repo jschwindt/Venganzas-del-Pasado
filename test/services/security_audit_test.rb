@@ -1,6 +1,7 @@
 require "test_helper"
 require "rbconfig"
 require "stringio"
+require "tmpdir"
 
 class SecurityAuditTest < ActiveSupport::TestCase
   Status = Data.define(:exitstatus) do
@@ -10,6 +11,20 @@ class SecurityAuditTest < ActiveSupport::TestCase
   end
 
   ImportmapVulnerability = Data.define(:name, :severity, :vulnerable_versions, :vulnerability)
+
+  IGNORED_BUN_ADVISORY = "GHSA-fc5q-39xc-vjpf"
+
+  # Run against an isolated root so the tests don't depend on the advisories
+  # currently ignored in config/bun-audit.yml.
+  setup do
+    @audit_root = Pathname(Dir.mktmpdir("security_audit"))
+    @audit_root.join("config").mkpath
+    @audit_root.join("config/bun-audit.yml").write({ "ignore" => [ IGNORED_BUN_ADVISORY ] }.to_yaml)
+  end
+
+  teardown do
+    FileUtils.remove_entry(@audit_root)
+  end
 
   test "reports a clean audit" do
     report = runner(
@@ -110,14 +125,14 @@ class SecurityAuditTest < ActiveSupport::TestCase
         [ "", "update failed", Status.new(exitstatus: 2) ]
       when [ "bin/bundler-audit", "check", "--format", "json" ]
         [ gem_payload, "", Status.new(exitstatus: 0) ]
-      when [ "bun", "audit", "--json", "--ignore", "GHSA-fc5q-39xc-vjpf" ]
+      when [ "bun", "audit", "--json", "--ignore", IGNORED_BUN_ADVISORY ]
         [ "", "network failed", Status.new(exitstatus: 2) ]
       end
     end
     importmap_auditor = -> { raise Importmap::Npm::HTTPError, "registry unavailable" }
 
     report = SecurityAudit::Runner.new(
-      root: Rails.root,
+      root: @audit_root,
       command_runner:,
       importmap_auditor:
     ).run
@@ -150,7 +165,7 @@ class SecurityAuditTest < ActiveSupport::TestCase
       "picomatch" => [
         {
           "id" => 1_247_710,
-          "url" => "https://github.com/advisories/GHSA-fc5q-39xc-vjpf",
+          "url" => "https://github.com/advisories/#{IGNORED_BUN_ADVISORY}",
           "severity" => "high",
           "title" => "picomatch vulnerability"
         }
@@ -195,12 +210,12 @@ class SecurityAuditTest < ActiveSupport::TestCase
       responses = {
         [ "bin/bundler-audit", "update", "--quiet" ] => [ "", "", Status.new(exitstatus: 0) ],
         [ "bin/bundler-audit", "check", "--format", "json" ] => [ gem_check, "", Status.new(exitstatus: gem_status) ],
-        [ "bun", "audit", "--json", "--ignore", "GHSA-fc5q-39xc-vjpf" ] => [ bun_check, "", Status.new(exitstatus: bun_status) ]
+        [ "bun", "audit", "--json", "--ignore", IGNORED_BUN_ADVISORY ] => [ bun_check, "", Status.new(exitstatus: bun_status) ]
       }
       command_runner = ->(*command, chdir:) { responses.fetch(command) }
       importmap_auditor = importmap.respond_to?(:call) ? importmap : -> { importmap }
 
-      SecurityAudit::Runner.new(root: Rails.root, command_runner:, importmap_auditor:)
+      SecurityAudit::Runner.new(root: @audit_root, command_runner:, importmap_auditor:)
     end
 
     def gem_payload(*results)
