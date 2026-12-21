@@ -18,13 +18,28 @@ run = "bundle update --all"
 description = "Upgrade JavaScript packages"
 run = "bun update"
 
+[tasks.services]
+description = "Start local services (MySQL, Redis, MeiliSearch) and wait until healthy"
+run = "docker compose -f docker/docker-compose.yml up -d --wait"
+
+[tasks."services:down"]
+description = "Stop local services"
+run = "docker compose -f docker/docker-compose.yml down"
+
 [tasks.dev]
-description = "Start the development server"
+description = "Start local services and the development server"
+depends = ["services"]
 run = "bin/dev"
 
 [tasks.test]
-description = "Run unit and system tests"
+description = "Start local services and run unit and system tests"
+depends = ["services"]
 run = ["bin/rails test", "bin/rails test:system"]
+
+[tasks.ci]
+description = "Start local services and run the full local CI"
+depends = ["services"]
+run = "bin/ci"
 
 [tasks.audit]
 description = "Run security audit"

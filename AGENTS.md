@@ -24,22 +24,30 @@ completamente actualizado.
 
 - Herramientas (Ruby, Node, Bun) con mise: `mise install`. Las versiones y
   tareas estan en `mise.toml`; `mise tasks` lista las tareas.
+- Servicios locales (MySQL, Redis, MeiliSearch): `mise run services` los
+  levanta con `docker/docker-compose.yml` y espera a que esten sanos;
+  `mise run services:down` los detiene.
 - Setup del entorno: `bin/setup`.
-- Servidor de desarrollo: `mise run dev` o `bin/dev`.
-- Tests principales: `bin/rails test`.
-- Tests de sistema: `bin/rails test:system`.
-- Suite de tests del proyecto: `mise run test`.
-- CI completo local: `bin/ci`.
+- Servidor de desarrollo: `mise run dev` (levanta los servicios y luego corre
+  `bin/dev`).
+- Suite de tests del proyecto: `mise run test` (levanta los servicios y corre
+  `bin/rails test` y `bin/rails test:system`).
+- CI completo local: `mise run ci` (levanta los servicios y corre `bin/ci`).
+- `bin/dev`, `bin/rails test`, `bin/rails test:system` y `bin/ci` no levantan
+  los servicios: usalos directo solo si ya corriste `mise run services`.
 - Lint Ruby: `bin/rubocop`.
 - Auditoria de gems: `mise run audit`.
 - Analisis de seguridad: `bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error`.
 
-`bin/ci` ejecuta setup, RuboCop, auditorias, Brakeman, tests Rails, tests de
+`bin/ci` (via `mise run ci`) ejecuta setup, RuboCop, auditorias, Brakeman, tests Rails, tests de
 sistema y seeds. Usalo como validacion completa antes de publicar cambios.
 
 ## Entorno Local
 
-- `docker/docker-compose.yml` levanta MySQL, Redis y MeiliSearch.
+- `docker/docker-compose.yml` levanta MySQL, Redis y MeiliSearch, con
+  healthchecks. Las tareas `dev`, `test` y `ci` de mise dependen de la tarea
+  `services`, que lo levanta con `docker compose up -d --wait`. Requiere Docker
+  corriendo.
 - `config/database.yml` usa `DB_HOST` y por defecto conecta a `127.0.0.1`.
 - `config/app_config.yml` define rutas locales para audios y utilidades de
   transcripcion; revisalo antes de tocar flujos de audio o speech-to-text.
@@ -74,6 +82,6 @@ sistema y seeds. Usalo como validacion completa antes de publicar cambios.
   tambien `bin/rails test:system`.
 - Despues de cambios de seguridad, autorizacion o moderacion, agrega o actualiza
   tests de controller/model segun corresponda.
-- Para validacion completa antes de un PR, corre `bin/ci`.
+- Para validacion completa antes de un PR, corre `mise run ci`.
 - Si una suite falla porque faltan servicios externos locales, dejalo explicito
-  y recomienda levantar los servicios de `docker/docker-compose.yml`.
+  y corre `mise run services` (o usa `mise run test`, que los levanta).

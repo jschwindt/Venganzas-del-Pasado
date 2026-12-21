@@ -8,6 +8,12 @@ services:
       - '3306:3306'
     volumes:
       - vdp-mysql-db:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '--silent']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
 
   redis:
     image: "redis:5-alpine"
@@ -16,6 +22,11 @@ services:
       - 6379:6379
     volumes:
       - vdp-redis-db:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 15
 
   meilisearch:
     image: getmeili/meilisearch:${MEILI_TAG:-v1.45.1}
@@ -29,6 +40,11 @@ services:
       # Where our data will be persisted
     volumes:
       - ${MEILI_DATA_PATH:-./meili_data}:/meili_data
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:7700/health']
+      interval: 2s
+      timeout: 3s
+      retries: 15
 
 # Names our volume
 volumes:

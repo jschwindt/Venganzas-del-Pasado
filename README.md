@@ -19,6 +19,28 @@ Está abierto a todos los que quieran participar. La forma de hacerlo es
 haciendo fork del repositorio y mandando pull requests con alguno de los temas
 de la wishlist.
 
+### Entorno local
+
+Requisitos: [mise](https://mise.jdx.dev) y Docker con Docker Compose.
+
+```sh
+mise install          # Ruby, Node y Bun en las versiones de mise.toml
+cp .env.example .env  # variables locales (opcional)
+mise run services     # MySQL, Redis y MeiliSearch desde docker/docker-compose.yml
+bin/setup --skip-server
+```
+
+Tareas principales (`mise tasks` lista todas):
+
+*   `mise run dev`: levanta los servicios y arranca el servidor de desarrollo.
+*   `mise run test`: levanta los servicios y corre los tests y los tests de
+    sistema.
+*   `mise run ci`: levanta los servicios y corre el CI completo (`bin/ci`).
+*   `mise run services:down`: detiene los servicios.
+
+`dev`, `test` y `ci` esperan a que los contenedores estén sanos antes de
+arrancar, así que no hace falta levantar Docker Compose a mano.
+
 ## Wishlist (desordenada)
 
 *   Sitemap.  ✔
