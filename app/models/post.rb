@@ -30,8 +30,8 @@ class Post < ApplicationRecord
 
   meilisearch if: :should_index?, force_utf8_encoding: true do
     attribute :title, :content, :timestamp
-    filterable_attributes [:timestamp]
-    sortable_attributes [:timestamp]
+    filterable_attributes [ :timestamp ]
+    sortable_attributes [ :timestamp ]
     ranking_rules(
       [
         "sort",
@@ -137,7 +137,7 @@ class Post < ApplicationRecord
       h = time / 3600
       m = (time - (h * 3600)) / 60
       s = time - h * 3600 - m * 60
-      "%d:%02d:%02d" % [h, m, s]
+      "%d:%02d:%02d" % [ h, m, s ]
     end
 
     def from_text_search(text, highlights)

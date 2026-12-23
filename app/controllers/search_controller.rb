@@ -20,15 +20,15 @@ class SearchController < ApplicationController
   end
 
   def texts
-    args = {created_at: {}}
+    args = { created_at: {} }
     filters = []
     if params[:date_from].present? && params[:date_from][:year].present? && params[:date_from][:month].present?
       filters << "timestamp >= #{Time.new(params[:date_from][:year], params[:date_from][:month], 1).to_i}"
-      args[:created_at][:gte] = "%4d-%02d" % [params[:date_from][:year], params[:date_from][:month]]
+      args[:created_at][:gte] = "%4d-%02d" % [ params[:date_from][:year], params[:date_from][:month] ]
     end
 
     if params[:date_to].present? && params[:date_to][:year].present? && params[:date_to][:month].present?
-      args[:created_at][:lte] = "%4d-%02d" % [params[:date_to][:year], params[:date_to][:month]]
+      args[:created_at][:lte] = "%4d-%02d" % [ params[:date_to][:year], params[:date_to][:month] ]
       filters << "timestamp <= #{Time.new(params[:date_to][:year], params[:date_to][:month], 1).end_of_month.to_i}"
     end
 

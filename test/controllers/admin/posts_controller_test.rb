@@ -39,7 +39,7 @@ class AdminPostsControllerTest < ActionDispatch::IntegrationTest
     post(
       admin_posts_url,
       params: {
-        post: {status: "draft", title: "A Draft", created_at: DateTime.now}
+        post: { status: "draft", title: "A Draft", created_at: DateTime.now }
       }
     )
     assert_equal flash[:notice], "Creado correctamente."
@@ -55,7 +55,7 @@ class AdminPostsControllerTest < ActionDispatch::IntegrationTest
   test "should update post" do
     sign_in users(:editor)
     post = posts(:one)
-    patch admin_post_url(post), params: {post: {status: "published"}}
+    patch admin_post_url(post), params: { post: { status: "published" } }
     assert_equal flash[:notice], "Se han guardado los cambios."
     assert_redirected_to edit_admin_post_url(post)
   end

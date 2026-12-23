@@ -7,7 +7,7 @@ class Audio < ApplicationRecord
 
   delegate :title, to: :post, prefix: true
 
-  validates :url, presence: true, uniqueness: {case_sensitive: false}
+  validates :url, presence: true, uniqueness: { case_sensitive: false }
 
   def sp_url
     filename = url.sub(

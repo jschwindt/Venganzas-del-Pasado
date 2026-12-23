@@ -37,7 +37,7 @@ class AdminUsersControllerTest < ActionDispatch::IntegrationTest
   test "should update user" do
     sign_in users(:admin)
     user = users(:one)
-    patch admin_user_url(user), params: {user: {role: "editor"}}
+    patch admin_user_url(user), params: { user: { role: "editor" } }
     assert_equal flash[:notice], "Se han guardado los cambios."
     assert_redirected_to edit_admin_user_url(user)
   end

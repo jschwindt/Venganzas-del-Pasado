@@ -19,15 +19,15 @@ class MediaUploader < CarrierWave::Uploader::Base
   end
 
   # Process files as they are uploaded:
-  process resize_to_fit: [2048, 1536], if: :image?
+  process resize_to_fit: [ 2048, 1536 ], if: :image?
 
   # Create different versions of your uploaded files:
   version :thumb, if: :image? do
-    process resize_to_fit: [200, ""]
+    process resize_to_fit: [ 200, "" ]
   end
 
   version :large, if: :image? do
-    process resize_to_fit: [520, ""]
+    process resize_to_fit: [ 520, "" ]
   end
 
   # Only MP3 contributions are accepted.

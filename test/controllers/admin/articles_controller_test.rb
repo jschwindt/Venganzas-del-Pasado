@@ -39,7 +39,7 @@ class AdminArticlesControllerTest < ActionDispatch::IntegrationTest
     post(
       admin_articles_url,
       params: {
-        article: {title: "A Draft", content: "Some content", created_at: DateTime.now}
+        article: { title: "A Draft", content: "Some content", created_at: DateTime.now }
       }
     )
     assert_equal flash[:notice], "Creado correctamente."
@@ -58,7 +58,7 @@ class AdminArticlesControllerTest < ActionDispatch::IntegrationTest
     patch(
       admin_article_url(article),
       params: {
-        article: {title: "Changed title", content: "Some content", created_at: DateTime.now}
+        article: { title: "Changed title", content: "Some content", created_at: DateTime.now }
       }
     )
     assert_equal flash[:notice], "Se han guardado los cambios."

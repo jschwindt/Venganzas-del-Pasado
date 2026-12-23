@@ -16,8 +16,8 @@ class SearchControllerTest < ActionDispatch::IntegrationTest
       search_url(
         q: "one",
         what: "texts",
-        date_from: {year: 2019, month: 1},
-        date_to: {year: 2020, month: 12}
+        date_from: { year: 2019, month: 1 },
+        date_to: { year: 2020, month: 12 }
       )
     )
     assert_response :success

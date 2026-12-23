@@ -21,5 +21,4 @@ class AudioTest < ActiveSupport::TestCase
       assert_equal audio.errors.details[:url][0][:error], :taken
     end
   end
-
 end

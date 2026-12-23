@@ -9,7 +9,7 @@ namespace :vdp do
     exit report.exit_code unless report.exit_code.zero?
   end
 
-  desc 'Publica contribuciones'
+  desc "Publica contribuciones"
   namespace :contribuciones do
     task publish: :environment do
       Post.waiting.each(&:publish_contribution)
@@ -23,7 +23,7 @@ namespace :vdp do
     def initialize
       @block_time = 0
       @line_time = 0
-      @text = ''
+      @text = ""
     end
 
     def add(time, text)
@@ -54,7 +54,7 @@ namespace :vdp do
 
     Text.where(audio_id: audio_id).order(time: :asc).each do |text|
       next if text.text.length.zero?
-      next if text.text.starts_with?('{')
+      next if text.text.starts_with?("{")
 
       current_tb = TextBlock.new if current_tb.nil?
       block_duration = current_tb.add(text.time, text.text)
@@ -79,7 +79,7 @@ namespace :vdp do
     puts audio_id
   end
 
-  desc 'Refactor texts'
+  desc "Refactor texts"
   namespace :text do
     task refactor: :environment do
       Text.select(:audio_id).group(:audio_id).each do |t|
@@ -88,9 +88,9 @@ namespace :vdp do
     end
   end
 
-  desc 'Publica contribuciones desde planilla'
+  desc "Publica contribuciones desde planilla"
   namespace :contribuciones do
-    task :from_xls, [:xls_file] => [:environment] do |task, args|
+    task :from_xls, [ :xls_file ] => [ :environment ] do |task, args|
       s = SimpleSpreadsheet::Workbook.read(args[:xls_file])
       s.selected_sheet = s.sheets.first
       s.first_row.upto(s.last_row) do |line|
@@ -112,7 +112,7 @@ namespace :vdp do
         post = audio.post
         post.title = new_title if new_title.present?
 
-        if wikipedia.present? && wikipedia.starts_with?('https://')
+        if wikipedia.present? && wikipedia.starts_with?("https://")
           begin
             response = HTTPX.head(wikipedia)
             if response.status == 200
@@ -158,9 +158,7 @@ namespace :vdp do
         # else
         #   puts "File not found #{full_path}"
         # end
-
       end
     end
   end
-
 end

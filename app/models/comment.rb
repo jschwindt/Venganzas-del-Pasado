@@ -20,8 +20,8 @@ class Comment < ApplicationRecord
 
   meilisearch if: :should_index?, force_utf8_encoding: true do
     attribute :content, :timestamp
-    filterable_attributes [:timestamp]
-    sortable_attributes [:timestamp]
+    filterable_attributes [ :timestamp ]
+    sortable_attributes [ :timestamp ]
     ranking_rules(
       [
         "sort",

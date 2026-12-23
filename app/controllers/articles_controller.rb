@@ -1,5 +1,5 @@
 class ArticlesController < ApplicationController
-  before_action :find_article_by_slug, only: [:show]
+  before_action :find_article_by_slug, only: [ :show ]
   load_and_authorize_resource
 
   protected

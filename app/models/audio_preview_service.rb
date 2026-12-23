@@ -13,7 +13,7 @@ class AudioPreviewService
       file = VenganzasDelPasado::Application.config.x.audios_root + folder + mp3_file
       next unless File.exist?(file)
 
-      yield({folder: folder, file: mp3_file, size: File.stat(file).size})
+      yield({ folder: folder, file: mp3_file, size: File.stat(file).size })
     end
   end
 end

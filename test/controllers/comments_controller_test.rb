@@ -23,7 +23,7 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
 
   test "should not allow to create comment if logged out" do
     assert_raises CanCan::AccessDenied do
-      post post_comments_url(posts(:published)), params: {comment: {content: "Hola"}}
+      post post_comments_url(posts(:published)), params: { comment: { content: "Hola" } }
     end
   end
 
@@ -37,7 +37,7 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
     sign_in users(:one)
     post = posts(:published)
     assert_difference "Comment.count" do
-      post post_comments_url(post), params: {comment: {content: "Hola"}}
+      post post_comments_url(post), params: { comment: { content: "Hola" } }
       assert_response 302
     end
   end
