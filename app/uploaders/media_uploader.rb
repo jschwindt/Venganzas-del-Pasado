@@ -30,10 +30,9 @@ class MediaUploader < CarrierWave::Uploader::Base
     process resize_to_fit: [520, ""]
   end
 
-  # Add a white list of extensions which are allowed to be uploaded.
-  # For images you might use something like this:
-  def extension_white_list
-    %w[jpg jpeg gif png mp3]
+  # Only MP3 contributions are accepted.
+  def extension_allowlist
+    %w[mp3]
   end
 
   # Override the filename of the uploaded files:

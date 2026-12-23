@@ -42,8 +42,10 @@ class PublishService
   def sync_s3(year)
     source = "#{VenganzasDelPasado::Application.config.x.audios_root}/#{year}/"
     dest = "s3://s3.schwindt.org/dolina/#{year}/"
-    result = `aws s3 sync #{source} #{dest} --acl public-read --no-progress`
-    puts(result) if result.present?
+    return if system("aws", "s3", "sync", source, dest, "--acl", "public-read", "--no-progress")
+
+    # The local copy is already published, so an S3 failure must not stop the process.
+    Rails.logger.error("S3 sync failed: #{source} -> #{dest}")
   end
 
   def generate_sitemap

@@ -6,3 +6,13 @@ inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 # # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
 # Layout/SpaceInsideArrayLiteralBrackets:
 #   Enabled: false
+
+inherit_mode:
+  merge:
+    - Exclude
+
+# MeiliSearch data written by Docker as root; RuboCop aborts if it can't read it.
+AllCops:
+  Exclude:
+    - "docker/**/*"
+    - "meili_data/**/*"

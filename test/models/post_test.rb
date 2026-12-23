@@ -88,4 +88,14 @@ class PostTest < ActiveSupport::TestCase
     assert_equal post.transcription, "<a href=\"#play-0:00:02\">0:00:02</a> second 2"
   end
 
+  test "upload_to_s3 passes separate arguments and tolerates failures" do
+    [ true, false, nil ].each do |result|
+      post = posts(:one)
+      command = nil
+      post.define_singleton_method(:system) { |*args| command = args; result }
+
+      assert_nothing_raised { post.send(:upload_to_s3, "/tmp/a b; c.mp3", "s3://bucket/a.mp3") }
+      assert_equal [ "/tmp/a b; c.mp3", "s3://bucket/a.mp3" ], command.last(2)
+    end
+  end
 end

@@ -165,9 +165,7 @@ class Post < ApplicationRecord
       FileUtils.copy_file(medium.asset.path, dest_file)
 
       # Upload to S3
-      system(
-        "/usr/bin/s3cmd -c /home/jschwindt/.s3cfg --acl-public put #{medium.asset.path} s3://s3.schwindt.org/dolina/#{year}/#{filename}"
-      )
+      upload_to_s3(medium.asset.path, "s3://s3.schwindt.org/dolina/#{year}/#{filename}")
 
       # Create Audio record
       audios << Audio.new(url: "https://venganzasdelpasado.com.ar/#{year}/#{filename}", bytes: File.size(dest_file))
@@ -232,6 +230,13 @@ class Post < ApplicationRecord
   end
 
   protected
+
+  def upload_to_s3(source, dest)
+    return if system("/usr/bin/s3cmd", "-c", "/home/jschwindt/.s3cfg", "--acl-public", "put", source, dest)
+
+    # The local copy is the one being published, so an S3 failure must not stop the process.
+    Rails.logger.error("S3 upload failed: #{source} -> #{dest}")
+  end
 
   def validate_status
     return if Post.statuses.include?(status)

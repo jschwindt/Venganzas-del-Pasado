@@ -113,6 +113,7 @@ es:
       blank: no puede estar en blanco
       confirmation: no coincide
       empty: no puede estar vacío
+      extension_allowlist_error: "no permite archivos %{extension}, sólo se aceptan: %{allowed_types}"
       equal_to: debe ser igual a %{count}
       even: debe ser un número par
       exclusion: está reservado
