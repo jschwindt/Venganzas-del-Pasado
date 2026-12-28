@@ -217,7 +217,7 @@ GEM
     jbuilder (2.15.1)
       actionview (>= 7.0.0)
       activesupport (>= 7.0.0)
-    json (2.21.2)
+    json (3.3.2)
     kaminari (1.3.3)
       activesupport (>= 4.1.0)
       kaminari-actionview (= 1.3.3)
@@ -252,7 +252,7 @@ GEM
     matrix (0.4.3)
     meilisearch (0.32.0)
       httparty (~> 0.22)
-    meilisearch-rails (0.16.0)
+    meilisearch-rails (0.17.0)
       meilisearch (~> 0.32.0)
       mutex_m (~> 0.2)
     metainspector (6.0.1)
@@ -385,9 +385,9 @@ GEM
       tsort
     recaptcha (5.21.2)
     redcarpet (3.6.1)
-    redis (5.4.1)
-      redis-client (>= 0.22.0)
-    redis-client (0.32.0)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
+    redis-client (0.31.0)
       connection_pool
     regexp_parser (2.13.4)
     reline (0.8.0)
@@ -523,11 +523,11 @@ DEPENDENCIES
   importmap-rails
   inherited_resources (~> 2.1)
   jbuilder
-  json (< 3)
+  json (~> 3.3)
   kaminari (~> 1.2)
   letter_opener
   marksmith!
-  meilisearch-rails (~> 0.16.0)
+  meilisearch-rails (~> 0.17.0)
   metainspector (~> 6.0, >= 6.0.1)
   mini_magick (~> 5.0)
   mysql2 (~> 0.5)
@@ -537,7 +537,7 @@ DEPENDENCIES
   rails_icons (~> 1.4)
   recaptcha (~> 5.21)
   redcarpet (~> 3.6)
-  redis (~> 5.4)
+  redis (~> 6.1)
   rubocop-rails-omakase
   selenium-webdriver
   simplecov
@@ -624,7 +624,7 @@ CHECKSUMS
   io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   jbuilder (2.15.1) sha256=2430bec28fb0cebacb5875b1009cf9d8bc3c303ccb810c4c8b062a4b51457637
-  json (2.21.2) sha256=1f1d3b7cf2b3ba1a69beca0bb6db13d5438b80bff3cd54cdaaa620b9b07c1c6a
+  json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
   kaminari (1.3.3) sha256=92e59eebb4da655136e631435bb339088449183b1c677fc52bc00d4792dfd0de
   kaminari-actionview (1.3.3) sha256=c4a3938d920d7149989ec2044580c64256f5280bf441c80bb077c4fd88500960
   kaminari-activerecord (1.3.3) sha256=4d871b4d0014f49c801d5afac386ef62436320df600dd5561313a9acf2163043
@@ -640,7 +640,7 @@ CHECKSUMS
   marksmith (0.4.8.pre)
   matrix (0.4.3) sha256=a0d5ab7ddcc1973ff690ab361b67f359acbb16958d1dc072b8b956a286564c5b
   meilisearch (0.32.0) sha256=ef6c37f3e53da6c429d0bd81a8d8794a6c50d1bd7d07cbca813618c203576dc4
-  meilisearch-rails (0.16.0) sha256=6f1f06075c7043c59ba0a30d4cf76c3d7374da270d73f5660ea4fe9491a1ad9c
+  meilisearch-rails (0.17.0) sha256=9872d0d562b7d66330cda4ea809aacf9fc75909eeed2f4dc5ca8025c9455da54
   metainspector (6.0.1) sha256=2b30d166741b63f8d9b162279c88b19636be36efb8cf99496a4787ce8dbd7480
   mini_magick (5.4.2) sha256=d1ac68c07489db5e153b856277365e099661208da45cc6a91b560253d5e58b26
   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
@@ -694,8 +694,8 @@ CHECKSUMS
   rdoc (8.2.0) sha256=c5dd59a5bec8d5eb2fda9e1de9fa9613576039ee42eaf73d209e2fb6cc67d70c
   recaptcha (5.21.2) sha256=8f7bb6cc9f04c523fff3f38126b7c5f1314c35fcb3691fc8e70d2b464533c12a
   redcarpet (3.6.1) sha256=d444910e6aa55480c6bcdc0cdb057626e8a32c054c29e793fa642ba2f155f445
-  redis (5.4.1) sha256=b5e675b57ad22b15c9bcc765d5ac26f60b675408af916d31527af9bd5a81faae
-  redis-client (0.32.0) sha256=f4f25913b4b14cd71bf30107fb368c42d7a45835a279c3f1c08b20927fb2ac4d
+  redis (6.1.1) sha256=dd9c591a518c21ba42aa8d275dc7068d25dc4a352911280a644ec2abd0ebe573
+  redis-client (0.31.0) sha256=6820cb2a21e6795a823141f50fd25e655de2b8dc8ff833b43509a27b0263fd75
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   responders (3.2.1) sha256=c2772970cbda654c0e772d852e5a851e82cd8e96f5fa958650861ba75b8ffa84
