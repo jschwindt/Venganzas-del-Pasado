@@ -10,7 +10,7 @@ completamente actualizado.
 
 ## Stack
 
-- Ruby `4.0.9`.
+- Ruby `4.0.10`.
 - Rails `8.1.1`.
 - Bun `1.4.4`.
 - Node `22.18.0`.

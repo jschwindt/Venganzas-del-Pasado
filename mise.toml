@@ -1,7 +1,7 @@
 [tools]
 # Fuente única de versiones para desarrollo local. Mantener en sincronía con
 # package.json (packageManager) y los ARG del Dockerfile.
-ruby = "4.0.9"
+ruby = "4.0.10"
 node = "22.18.0"
 bun = "1.4.4"
 
